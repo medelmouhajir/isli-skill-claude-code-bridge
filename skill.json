@@ -1,0 +1,53 @@
+{
+  "id": "claude-code-bridge",
+  "name": "Claude Code Bridge",
+  "version": "1.0.0",
+  "description": "Bridges ISLI agents to the locally installed Claude Code CLI. Supports planning mode (generate and review a plan), execution mode (run the plan headlessly with streaming output), and interactive mode (proxy user interventions — permission prompts, clarifying questions — back through the ISLI task channel in real time).",
+  "author": "WAN Solutions / medelmouhajir",
+  "git_url": "https://github.com/medelmouhajir/isli-skill-claude-code-bridge",
+  "tags": ["developer", "coding", "claude-code", "automation", "planning", "agentic"],
+  "min_isli_version": "1.0.0",
+  "actions": [
+    "plan",
+    "approve_plan",
+    "execute",
+    "interactive_execute",
+    "get_status",
+    "send_user_reply",
+    "abort"
+  ],
+  "config_schema": {
+    "claude_bin": {
+      "type": "string",
+      "default": "claude",
+      "description": "Path to the claude CLI binary (default: 'claude', assumed on PATH)"
+    },
+    "working_dir": {
+      "type": "string",
+      "default": ".",
+      "description": "Working directory passed to claude via --cwd"
+    },
+    "permission_mode": {
+      "type": "string",
+      "enum": ["default", "acceptEdits", "bypassPermissions"],
+      "default": "default",
+      "description": "Claude Code permission mode. Use 'bypassPermissions' only in trusted environments."
+    },
+    "allowed_tools": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["Read", "Write", "Edit", "Bash"],
+      "description": "List of tools Claude Code is allowed to use"
+    },
+    "model": {
+      "type": "string",
+      "default": "claude-sonnet-4-5",
+      "description": "Model to pass to --model flag"
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "default": 300,
+      "description": "Max seconds to wait before aborting a headless execution"
+    }
+  }
+}
